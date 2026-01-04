@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Shruti ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(160deg, #ffdde1, #ee9ca7, #fbc2eb);
+    background-size: 400% 400%;
+    animation: bgMove 20s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3.2rem;
+    margin-bottom: 10px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.25);
+    padding: 35px;
+    border-radius: 30px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+}
+
+#letter {
+    font-size: 1.3rem;
+    line-height: 1.9;
+    white-space: pre-line;
+    min-height: 240px;
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+/* Slideshow */
+.slideshow {
+    margin-top: 60px;
+    position: relative;
+}
+
+.slideshow img {
+    width: 100%;
+    max-width: 540px;
+    border-radius: 28px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 2.5s ease;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+}
+
+.slideshow img.active {
+    opacity: 1;
+    position: relative;
+}
+
+/* Secret reveal */
+.secret {
+    margin-top: 140px;
+    padding: 45px;
+    border-radius: 35px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 60px rgba(255,255,255,0.25);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 2s ease;
+}
+
+.secret.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.secret h3 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+/* Floating elements */
+.float {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-130vh); }
+}
+
+/* Music button */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="playMusic()">🎶 Play Music</button>
+
+<div class="container">
+    <h1>Happy Birthday, Shruti 🎂❤️</h1>
+    <h2>5th January — The day my heart smiles more</h2>
+
+    <div class="card">
+        <div id="letter"></div>
+        <div class="signature">— Rohit</div>
+    </div>
+
+    <div class="slideshow">
+        <img src="photo1.jpg" class="active">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+    </div>
+
+    <div class="secret" id="secret">
+        <h3>🌙 A Quiet Promise</h3>
+        <p style="font-size:1.25rem; line-height:1.8;">
+            No matter how loud the world gets,<br>
+            no matter how fast life moves,<br><br>
+            <strong>I hope you always feel how deeply you are loved.</strong>
+        </p>
+    </div>
+</div>
+
+<script>
+// Typing animation
+const message = `Happy Birthday, Baby ❤️
+Some people arrive quietly… and somehow change everything.
+You turned my chaos into calm, my days into warmth, my life into something I’m grateful for.
+If love had a feeling, it would feel like you.
+Always you.`;
+
+let i = 0;
+function typeLetter() {
+    if (i < message.length) {
+        document.getElementById("letter").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeLetter, 45);
+    }
+}
+typeLetter();
+
+// Floating hearts & petals
+setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerHTML = Math.random() > 0.5 ? "❤️" : "🌸";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (16 + Math.random() * 26) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+}, 450);
+
+// Slideshow
+let slide = 0;
+const images = document.querySelectorAll(".slideshow img");
+setInterval(() => {
+    images[slide].classList.remove("active");
+    slide = (slide + 1) % images.length;
+    images[slide].classList.add("active");
+}, 4500);
+
+// Secret reveal on scroll
+window.addEventListener("scroll", () => {
+    const secret = document.getElementById("secret");
+    if (secret.getBoundingClientRect().top < window.innerHeight - 100) {
+        secret.classList.add("show");
+    }
+});
+
+// Music
+function playMusic() {
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
